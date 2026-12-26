@@ -15,7 +15,7 @@
 - name: Clone mailcow git repo
   become: yes
   git:
-    repo: 'https://github.com/mailcow/mailcow-dockerized.git'
+    repo: 'https://github.com/mailcow/mailcow-dockerized'
     version: "{{ mailcow__git_version }}"
     umask: '022'
     update: false
@@ -28,6 +28,7 @@
     src: "{{ mailcow__docker_compose_override_file }}"
     dest: "{{ mailcow__install_path }}/docker-compose.override.yml"
   when: mailcow__docker_compose_override_file is defined
+  notify: Recreate mailcow
 
 - name: Generate mailcow.conf file
   shell: ./generate_config.sh
