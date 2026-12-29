@@ -31,6 +31,6 @@
   become: yes
   copy:
     content: "{{ mailcow_update.stdout }}"
-    dest: "/var/log/mailcow-update/update-{{ ansible_date_time.iso8601_basic_short }}.log"
+    dest: "/var/log/mailcow-update/update-{{ ansible_facts['date_time']['iso8601_basic_short'] }}.log"
   no_log: True
   when: 'not "No updates are available" in mailcow_update.stdout'
